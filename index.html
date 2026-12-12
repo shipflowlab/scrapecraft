@@ -199,6 +199,9 @@
     .btn-cws-copy { display: flex; flex-direction: column; text-align: left; line-height: 1.15; }
     .btn-cws-title { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: #fff; }
     .btn-cws-sub { font-size: 12px; font-weight: 500; color: rgba(255, 255, 255, 0.88); margin-top: 2px; }
+    .btn-cws.btn-cws-sm { gap: 9px; padding: 6px 13px 6px 9px; border-radius: 10px; box-shadow: 0 6px 14px rgba(93, 95, 239, 0.25); }
+    .btn-cws.btn-cws-sm .btn-cws-title { font-size: 13px; }
+    .btn-cws.btn-cws-sm .btn-cws-sub { font-size: 10px; margin-top: 1px; }
 
     /* Hero with soft lavender ambient glow */
     .hero-wrap {
@@ -587,7 +590,24 @@
       </nav>
       <div class="nav-ctas">
         <a href="./sidepanel.html" class="btn btn-outline" style="padding:8px 14px;">Live Sandbox</a>
-        <a href="https://shipflow.gumroad.com/l/scrapecraft-pro" target="_blank" rel="noopener noreferrer" class="btn btn-black" style="padding:8px 16px;">Add to Chrome · $29 Pro</a>
+        <a href="#pricing" class="btn-cws btn-cws-sm">
+          <svg width="24" height="24" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="7" fill="#E8EAED"/>
+            <rect x="13" y="4.5" width="10" height="3" rx="1.5" fill="#5D5FEF"/>
+            <clipPath id="cwsBagClipNav"><rect x="0" y="0" width="36" height="36" rx="7"/></clipPath>
+            <g clip-path="url(#cwsBagClipNav)">
+              <circle cx="18" cy="24" r="11" fill="#FBBC05"/>
+              <path d="M18 13C13.8 13 10.1 15.3 8.2 18.8L13.1 27.3C12.3 25.9 12.1 24.2 12.6 22.6C13.4 20.1 15.6 18.5 18 18.5H27.8C25.9 15.2 22.2 13 18 13Z" fill="#EA4335"/>
+              <path d="M8.2 18.8C6.3 22.3 6.8 26.6 9.3 29.7C11.4 32.3 14.6 33.9 18 33.9L22.9 25.4C22.1 26.8 20.8 27.9 19.2 28.3C16.7 29 14.1 27.9 12.9 25.7L8.2 18.8Z" fill="#34A853"/>
+              <circle cx="18" cy="24" r="5.6" fill="#FFFFFF"/>
+              <circle cx="18" cy="24" r="4.3" fill="#4285F4"/>
+            </g>
+          </svg>
+          <span class="btn-cws-copy">
+            <span class="btn-cws-title">Add to Chrome</span>
+            <span class="btn-cws-sub">Free tier available</span>
+          </span>
+        </a>
       </div>
     </div>
   </header>
