@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScrapeCraft by ShipFlow — Side-Panel Extractor</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="hdr">
+    <div class="brand">
+      <img src="./icons/icon48.png" alt="ScrapeCraft Icon" class="brand-icon" />
+      <div class="brand-copy">
+        <div class="brand-row">
+          <span class="brand-name">ScrapeCraft</span>
+          <a href="https://shipflowlab.com/" target="_blank" rel="noopener noreferrer" class="brand-by">by ShipFlow</a>
+        </div>
+        <div class="brand-sub">Page-to-Sheet Extractor</div>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <button id="recipesBtn" class="hdr-chip" type="button" title="Saved Recipes">Recipes <span id="recipeCount">0</span></button>
+      <button id="planBadge" class="badge-free" type="button">Free • 50 rows</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 1. Extract Mode Card -->
+    <section id="extractCard" class="card">
+      <div class="scan-sweep" aria-hidden="true"></div>
+
+      <div class="step-head">
+        <span class="step-label">1. Extract Mode</span>
+        <div style="display:flex;align-items:center;gap:5px;">
+          <button id="instantTplBtn" class="btn-mini btn-tpl" type="button" hidden title="Run 1-click built-in template for this site">⚡ Template</button>
+          <button id="switchListBtn" class="btn-mini" type="button" hidden title="Switch to another detected list on this page">⇄ List 1/1</button>
+          <span id="domainPill" class="domain-pill">sandbox.shipflowlab.com</span>
+        </div>
+      </div>
+
+      <div class="seg" role="tablist" aria-label="Extraction Mode">
+        <div id="segSlider" class="seg-slider" aria-hidden="true"></div>
+        <button id="modeAutoBtn" class="seg-btn active" type="button" role="tab" aria-selected="true">⚡ Smart Auto-Detect</button>
+        <button id="modeByokBtn" class="seg-btn" type="button" role="tab" aria-selected="false">✨ Custom AI (BYOK)</button>
+      </div>
+
+      <div class="input-row">
+        <input id="promptInput" class="inp" type="text" placeholder="Optional: e.g. Name, Price, Rating, URL" value="Name, Tagline, Category, Upvotes, URL" />
+        <button id="detectBtn" class="btn-primary" type="button">
+          <span class="btn-label">Detect</span>
+        </button>
+      </div>
+
+      <div class="byok-bar">
+        <span id="byokStatusText">API Key: <strong>Not required</strong> for Auto-Detect</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button id="pickElBtn" class="btn-pick" type="button" title="Hover &amp; click any element on the page to add a column">🎯 Pick Element</button>
+          <button id="toggleByokBtn" class="link-btn" type="button">Add Key <span id="byokArrow">▾</span></button>
+        </div>
+      </div>
+
+      <div id="byokDrawer" class="byok-drawer" hidden>
+        <div class="drawer-grid">
+          <label class="field">
+            <span>Provider</span>
+            <select id="aiProvider">
+              <option value="openai">OpenAI (gpt-4o-mini)</option>
+              <option value="gemini">Google Gemini (2.0 Flash)</option>
+              <option value="anthropic">Anthropic (Claude Haiku)</option>
+              <option value="openrouter">OpenRouter</option>
+              <option value="ollama">Local Ollama (Free)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Model (Optional)</span>
+            <input id="aiModel" type="text" placeholder="Auto default" />
+          </label>
+        </div>
+        <label class="field" style="margin-top:8px;">
+          <span>API Key / Ollama URL (Saved locally only)</span>
+          <input id="aiKey" type="password" placeholder="sk-... or AIza..." />
+        </label>
+      </div>
+
+      <div id="colChips" class="col-chips"></div>
+    </section>
+
+    <!-- 2. Live Table Preview -->
+    <section class="card">
+      <div class="step-head">
+        <span class="step-label">2. Live Table Preview</span>
+        <div style="display:flex;align-items:center;gap:5px;">
+          <button id="cleanDataBtn" class="btn-mini" type="button" title="Trim whitespace &amp; remove duplicate/empty rows">✨ Clean</button>
+          <div class="tools-wrap">
+            <button id="toolsMenuBtn" class="btn-mini" type="button" title="Subpage enrichment, bulk URLs, 1-click extractors &amp; extra exports">Tools ▾</button>
+            <div id="toolsMenu" class="tools-menu" hidden>
+              <button id="toolSubpagesBtn" class="tools-item" type="button">🔍 Enrich Subpages <span class="pro-mini">PRO</span></button>
+              <button id="toolBulkBtn" class="tools-item" type="button">📋 Bulk URL Scraper</button>
+              <div class="tools-sep"></div>
+              <button id="toolEmailsBtn" class="tools-item" type="button">📧 Extract All Emails</button>
+              <button id="toolPhonesBtn" class="tools-item" type="button">📞 Extract All Phones</button>
+              <button id="toolImagesBtn" class="tools-item" type="button">🖼️ Extract All Images</button>
+              <div class="tools-sep"></div>
+              <button id="toolJsonBtn" class="tools-item" type="button">📦 Export JSON</button>
+              <button id="toolMdBtn" class="tools-item" type="button">📝 Copy Markdown (Notion)</button>
+            </div>
+          </div>
+          <span id="rowCountPill" class="pill-ok">0 rows matched</span>
+        </div>
+      </div>
+
+      <div id="tableWrap" class="table-wrap">
+        <div class="empty-state">Click <strong>Detect</strong> to scan repeating cards or tables on this page.</div>
+      </div>
+    </section>
+
+    <!-- 3. Multi-Page Runner -->
+    <section class="card">
+      <div class="step-head">
+        <span class="step-label">3. Multi-Page Runner</span>
+        <span class="token-pill">$0.00 Token Cost</span>
+      </div>
+
+      <div class="runner-row">
+        <div class="runner-info">
+          <div id="runnerTitle" class="runner-title">Auto-Paginate (Pages 1–500)</div>
+          <div id="runnerSub" class="runner-sub">Safe 2–3s jitter • Local CSS recipe</div>
+        </div>
+        <div class="runner-btns">
+          <select id="paceSelect" class="pace-select" title="Pagination delay">
+            <option value="safe" selected>Safe (2–3s)</option>
+            <option value="fast">Fast (1–1.5s)</option>
+            <option value="gentle">Gentle (4–6s)</option>
+          </select>
+          <button id="stopRunBtn" class="btn-ghost-sm" type="button" hidden>Stop</button>
+          <button id="runAllBtn" class="btn-dark" type="button">Run All →</button>
+        </div>
+      </div>
+
+      <div id="progressWrap" class="progress-wrap" hidden>
+        <div class="progress-meta">
+          <span id="progressText">Page 1 • 0 rows</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Saved Recipes Drawer -->
+  <div id="recipesModal" class="modal-backdrop" hidden>
+    <div class="modal">
+      <div class="modal-hd">
+        <strong>Saved Domain Recipes</strong>
+        <button id="closeRecipesBtn" class="icon-close" type="button">✕</button>
+      </div>
+      <p class="modal-sub">Save deterministic CSS recipes per domain to re-scrape in 1 click.</p>
+      <button id="saveRecipeBtn" class="btn-primary full" type="button" style="margin-bottom:10px;">+ Save Current Recipe</button>
+      <div id="recipesList" class="recipes-list"></div>
+      <div class="modal-sub" style="margin-top:10px;margin-bottom:6px;font-weight:700;color:#0F172A;">Built-In Instant Templates</div>
+      <div id="builtinTemplatesList" class="tpl-pills"></div>
+    </div>
+  </div>
+
+  <!-- Bulk URL Scraper Modal -->
+  <div id="bulkModal" class="modal-backdrop" hidden>
+    <div class="modal">
+      <div class="modal-hd">
+        <strong>Bulk URL Scraper</strong>
+        <button id="closeBulkBtn" class="icon-close" type="button">✕</button>
+      </div>
+      <p class="modal-sub">Paste URLs (one per line) to extract titles, emails, phones, socials &amp; descriptions. Free: 3 URLs • Pro: 20 URLs.</p>
+      <textarea id="bulkUrlsInput" class="bulk-textarea" rows="5" placeholder="https://example.com/company-1&#10;https://example.com/company-2"></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;">
+        <span id="bulkStatus" class="modal-sub" style="margin:0;">Ready</span>
+        <button id="runBulkBtn" class="btn-primary" type="button">Run Bulk Scrape</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pro Upgrade Modal -->
+  <div id="proModal" class="modal-backdrop" hidden>
+    <div class="modal pro-modal">
+      <div class="pro-top-bar" aria-hidden="true"></div>
+      <div class="pro-head-row">
+        <span class="pro-badge-hot">🔥 LIFETIME PASS • SAVE $180+/YR</span>
+        <button id="closeProBtn" class="icon-close pro-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <h3 class="pro-title">Own ScrapeCraft Pro Forever</h3>
+      <div class="pro-price-row">
+        <span class="pro-strike">$180/yr</span>
+        <span class="pro-price-big">$29</span>
+        <span class="pro-price-note">one-time • no renewals</span>
+      </div>
+      <div class="pro-grid">
+        <div class="pro-feat"><strong>⚡ Pages 1–500</strong><span>$0 token local runner</span></div>
+        <div class="pro-feat"><strong>🔍 Subpage &amp; Bulk</strong><span>Enrich emails &amp; 20 URLs</span></div>
+        <div class="pro-feat"><strong>📊 Styled Excel</strong><span>Auto-typed .xls exports</span></div>
+        <div class="pro-feat"><strong>💾 Saved Recipes</strong><span>1-click domain presets</span></div>
+      </div>
+      <a id="buyProLink" href="https://shipflow.gumroad.com/l/scrapecraft-pro" target="_blank" rel="noopener noreferrer" class="pro-cta-btn">
+        Unlock Lifetime Pro — $29 Once →
+      </a>
+      <div class="pro-trust">✓ Instant Gumroad key • ✓ 100% local • ✓ Free updates</div>
+      <div class="input-row pro-key-row">
+        <input id="licenseInput" class="inp pro-inp" type="text" placeholder="Paste Gumroad License Key" />
+        <button id="activateBtn" class="pro-act-btn" type="button">Activate</button>
+      </div>
+      <div id="licenseMsg" class="license-msg"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <footer class="footer">
+    <button id="exportCsvBtn" class="fbtn main" type="button">Download CSV</button>
+    <button id="exportExcelBtn" class="fbtn excel" type="button">Excel <span class="pro-mini">PRO</span></button>
+    <button id="copyTsvBtn" class="fbtn sheets" type="button">Copy / Sheets</button>
+  </footer>
+
+  <script src="./extractor.js"></script>
+  <script src="./ai-recipe.js"></script>
+  <script src="./exporter.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

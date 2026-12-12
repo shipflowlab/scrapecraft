@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="ribBottom" x1="20" y1="86" x2="104" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3730A3"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="ribMid" x1="24" y1="42" x2="104" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="ribTop" x1="24" y1="42" x2="112" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Folded geometric S ribbon: Bottom bar -->
+  <path d="M18 110 L82 110 L104 86 L40 86 Z" fill="url(#ribBottom)"/>
+
+  <!-- Folded geometric S ribbon: Center diagonal -->
+  <path d="M24 44 L48 44 L104 86 L80 86 Z" fill="url(#ribMid)"/>
+  <!-- Crisp fold shadow at lower-right crease -->
+  <path d="M80 86 L104 86 L92 99 Z" fill="#1E1B4B" fill-opacity="0.35"/>
+
+  <!-- Folded geometric S ribbon: Top bar + outward extract arrow -->
+  <path d="M24 44 L46 20 L82 20 L82 10 L114 29 L82 48 L82 38 L53.5 38 L48 44 Z" fill="url(#ribTop)"/>
+  <!-- Crisp fold shadow at upper-left crease -->
+  <path d="M24 44 L48 44 L53.5 38 L29.5 38 Z" fill="#0F172A" fill-opacity="0.16"/>
+</svg>

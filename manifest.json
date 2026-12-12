@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "ScrapeCraft — AI Web Scraper & Table to CSV",
+  "short_name": "ScrapeCraft",
+  "version": "1.0.0",
+  "description": "Scrape tables, directories & lists to CSV/Excel from Chrome's Side Panel. Zero-key Auto-Detect + optional BYOK AI. By ShipFlow.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Open ScrapeCraft Studio",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "activeTab",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://api.gumroad.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ]
+}

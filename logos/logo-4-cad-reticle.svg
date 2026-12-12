@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="bg4" x1="8" y1="8" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="cell4" x1="44" y1="48" x2="84" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep Navy technical CAD squircle -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg4)"/>
+  <rect x="6" y="6" width="116" height="116" rx="26" stroke="#38BDF8" stroke-opacity="0.24" stroke-width="2"/>
+
+  <!-- Subtle CAD blueprint grid lines -->
+  <path d="M44 16 V112 M84 16 V112 M16 48 H112 M16 80 H112" stroke="#38BDF8" stroke-opacity="0.16" stroke-width="2"/>
+
+  <!-- 4 CAD precision corner lock brackets -->
+  <path d="M24 44 V24 H44" stroke="#38BDF8" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M84 24 H104 V44" stroke="#38BDF8" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M104 84 V104 H84" stroke="#38BDF8" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M44 104 H24 V84" stroke="#38BDF8" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+
+  <!-- Crosshair reticle ticks -->
+  <path d="M64 14 V34 M64 94 V114 M14 64 H34 M94 64 H114" stroke="#38BDF8" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Highlighted locked data cell -->
+  <rect x="44" y="48" width="40" height="32" rx="6" fill="url(#cell4)"/>
+  <rect x="52" y="60" width="24" height="8" rx="3" fill="#0F172A"/>
+</svg>

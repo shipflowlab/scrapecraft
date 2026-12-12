@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://scrapecraft.shipflowlab.com/sitemap.xml

@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScrapeCraft by ShipFlow — Logo Exploration Showcase</title>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --slate-900: #0F172A;
+      --slate-600: #475569;
+      --slate-400: #94A3B8;
+      --indigo: #4F46E5;
+      --emerald: #10B981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1280px;
+      height: 720px;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--slate-900);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .canvas {
+      width: 1280px;
+      height: 720px;
+      padding: 24px 28px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(79, 70, 229, 0.06), transparent 36%),
+        radial-gradient(circle at 88% 100%, rgba(16, 185, 129, 0.06), transparent 36%),
+        var(--bg);
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .brand-title h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--slate-900);
+    }
+
+    .brand-title .byline {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--indigo);
+      background: rgba(79, 70, 229, 0.09);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--slate-600);
+    }
+
+    .swatches {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+    }
+
+    /* 5-column Logo Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      flex: 1;
+      margin-top: 18px;
+      margin-bottom: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 18px rgba(15, 23, 42, 0.03);
+    }
+
+    .card-top {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .logo-num {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: var(--slate-900);
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    .logo-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate-900);
+      margin-top: 4px;
+    }
+
+    .logo-desc {
+      font-size: 11px;
+      color: var(--slate-600);
+      text-align: center;
+      line-height: 1.3;
+      min-height: 28px;
+    }
+
+    /* 128px Hero Stage */
+    .stage-128 {
+      width: 164px;
+      height: 164px;
+      border-radius: 14px;
+      background:
+        linear-gradient(45deg, #F1F5F9 25%, transparent 25%),
+        linear-gradient(-45deg, #F1F5F9 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #F1F5F9 75%),
+        linear-gradient(-45deg, transparent 75%, #F1F5F9 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .size-tag {
+      position: absolute;
+      bottom: 6px;
+      right: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--slate-400);
+      background: rgba(255, 255, 255, 0.9);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* 48px Extension / Side-Panel Row */
+    .stage-48-wrap {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+    }
+
+    .stage-48-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stage-48-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stage-48-text strong {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+
+    .stage-48-text span {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--slate-400);
+    }
+
+    /* 16px Chrome Toolbar Strips */
+    .toolbars {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toolbar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-400);
+    }
+
+    .chrome-bar {
+      width: 100%;
+      height: 32px;
+      border-radius: 8px;
+      padding: 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chrome-bar.light {
+      background: #F1F3F4;
+      border: 1px solid #DADCE0;
+    }
+
+    .chrome-bar.dark {
+      background: #202124;
+      border: 1px solid #3C4043;
+    }
+
+    .omnibox {
+      flex: 1;
+      height: 20px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      font-size: 9.5px;
+      font-weight: 500;
+    }
+
+    .chrome-bar.light .omnibox {
+      background: #FFFFFF;
+      color: #5F6368;
+      border: 1px solid #E8EAED;
+    }
+
+    .chrome-bar.dark .omnibox {
+      background: #303134;
+      color: #9AA0A6;
+      border: 1px solid #3C4043;
+    }
+
+    .ext-slot {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chrome-bar.light .ext-slot.active {
+      background: rgba(79, 70, 229, 0.12);
+    }
+
+    .chrome-bar.dark .ext-slot.active {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .ext-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      opacity: 0.35;
+    }
+
+    .chrome-bar.light .ext-dot {
+      background: #5F6368;
+    }
+
+    .chrome-bar.dark .ext-dot {
+      background: #9AA0A6;
+    }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--slate-400);
+      padding-top: 4px;
+    }
+
+    .footer strong {
+      color: var(--slate-600);
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <header class="header">
+      <div class="brand-title">
+        <h1>ScrapeCraft Brand &amp; Logo Exploration</h1>
+        <span class="byline">by ShipFlow &middot; Chrome Side-Panel AI Extractor</span>
+      </div>
+      <div class="header-meta">
+        <span>UI 2 Linear Crisp Light Studio</span>
+        <div class="swatches" aria-label="Brand colors">
+          <span class="swatch" style="background:#4F46E5" title="Indigo #4F46E5"></span>
+          <span class="swatch" style="background:#10B981" title="Emerald #10B981"></span>
+          <span class="swatch" style="background:#0F172A" title="Slate #0F172A"></span>
+          <span class="swatch" style="background:#38BDF8" title="Cyan #38BDF8"></span>
+        </div>
+        <span>Vector SVG &middot; 128px / 48px / 16px</span>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- LOGO 1 -->
+      <section class="card">
+        <div class="card-top">
+          <div class="logo-num">LOGO 1</div>
+          <div class="logo-name">Grid Spark</div>
+          <div class="logo-desc">Indigo-emerald squircle, 3-row data grid &amp; extraction spark</div>
+        </div>
+
+        <div class="stage-128">
+          <img src="logo-1-grid-spark.svg" width="128" height="128" alt="Logo 1 Grid Spark 128px" />
+          <span class="size-tag">128px</span>
+        </div>
+
+        <div class="stage-48-wrap">
+          <div class="stage-48-left">
+            <img src="logo-1-grid-spark.svg" width="48" height="48" alt="Logo 1 Grid Spark 48px" />
+            <div class="stage-48-text">
+              <strong>ScrapeCraft</strong>
+              <span>48px Side-Panel</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbars">
+          <div class="toolbar-label">
+            <span>Chrome Toolbar</span>
+            <span>16&times;16</span>
+          </div>
+          <div class="chrome-bar light" title="Light Chrome Toolbar 16px">
+            <div class="omnibox">app.table.io</div>
+            <div class="ext-slot"><span class="ext-dot"></span></div>
+            <div class="ext-slot active">
+              <img src="logo-1-grid-spark.svg" width="16" height="16" alt="Logo 1 16px Light" />
+            </div>
+          </div>
+          <div class="chrome-bar dark" title="Dark Chrome Toolbar 16px">
+            <div class="omnibox">app.table.io</div>
+            <div class="ext-slot"><span class="ext-dot"></span></div>
+            <div class="ext-slot active">
+              <img src="logo-1-grid-spark.svg" width="16" height="16" alt="Logo 1 16px Dark" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOGO 2 -->
+      <section class="card">
+        <div class="card-top">
+          <div class="logo-num">LOGO 2</div>
+          <div class="logo-name">Magnet Rows</div>
+          <div class="logo-desc">Deep slate/indigo badge with magnetic arc pulling rows</div>
+        </div>
+
+        <div class="stage-128">
+          <img src="logo-2-magnet-rows.svg" width="128" height="128" alt="Logo 2 Magnet Rows 128px" />
+          <span class="size-tag">128px</span>
+        </div>
+
+        <div class="stage-48-wrap">
+          <div class="stage-48-left">
+            <img src="logo-2-magnet-rows.svg" width="48" height="48" alt="Logo 2 Magnet Rows 48px" />
+            <div class="stage-48-text">
+              <strong>ScrapeCraft</strong>
+              <span>48px Side-Panel</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbars">
+          <div class="toolbar-label">
+            <span>Chrome Toolbar</span>
+            <span>16&times;16</span>
+          </div>
+          <div class="chrome-bar light" title="Light Chrome Toolbar 16px">
+            <div class="omnibox">app.table.io</div>
+            <div class="ext-slot"><span class="ext-dot"></span></div>
+            <div class="ext-slot active">
+              <img src="logo-2-magnet-rows.svg" width="16" height="16" alt="Logo 2 16px Light" />
+            </div>
+          </div>
+          <div class="chrome-bar dark" title="Dark Chrome Toolbar 16px">
+            <div class="omnibox">app.table.io</div>
+            <div class="ext-slot"><span class="ext-dot"></span></div>
+            <div class="ext-slot active">
+              <img src="logo-2-magnet-rows.svg" width="16" height="16" alt="Logo 2 16px Dark" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOGO 3 -->
+      <section class="card">
+        <div class="card-top">
+          <div class="logo-num">LOGO 3</div>
+          <div class="logo-name">Ribbon S</div>
+          <div class="logo-desc">Folded geometric S ribbon + outward extract arrow</div>
+        </div>
+
+        <div class="stage-128">
+          <img src="logo-3-ribbon-s.svg" width="128" height="128" alt="Logo 3 Ribbon S 128px" />
+          <span class="size-tag">128px</span>
+        </div>
+
+        <div class="stage-48-wrap">
+          <div class="stage-48-left">
+            <img src="logo-3-ribbon-s.svg" width="48" height="48" alt="Logo 3 Ribbon S 48px" />
+            <div class="stage-48-text">
+              <strong>ScrapeCraft</strong>
+              <span>48px Side-Panel</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbars">
+          <div class="toolbar-label">
+            <span>Chrome Toolbar</span>
+            <span>16&times;16</span>
+          </div>
+          <div class="chrome-bar light" title="Light Chrome Toolbar 16px">
+            <div class="omnibox">app.table.io</div>
+            <div class="ext-slot"><span class="ext-dot"></span></div>
+            <div class="ext-slot active">
+              <img src="logo-3-ribbon-s.svg" width="16" height="16" alt="Logo 3 16px Light" />
+            </div>
+          </div>
+          <div class="chrome-bar dark" title="Dark Chrome Toolbar 16px">
+            <div class="omnibox">app.table.io</div>
+            <div class="ext-slot"><span class="ext-dot"></span></div>
+            <div class="ext-slot active">
+              <img src="logo-3-ribbon-s.svg" width="16" height="16" alt="Logo 3 16px Dark" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOGO 4 -->
+      <section class="card">
+        <div class="card-top">
+          <div class="logo-num">LOGO 4</div>
+          <div class="logo-name">CAD Reticle</div>
+          <div class="logo-desc">ShipFlow CAD precision crosshair locking a data cell</div>
+        </div>
+
+        <div class="stage-128">
+          <img src="logo-4-cad-reticle.svg" width="128" height="128" alt="Logo 4 CAD Reticle 128px" />
+          <span class="size-tag">128px</span>
+        </div>
+
+        <div class="stage-48-wrap">
+          <div class="stage-48-left">
+            <img src="logo-4-cad-reticle.svg" width="48" height="48" alt="Logo 4 CAD Reticle 48px" />
+            <div class="stage-48-text">
+              <strong>ScrapeCraft</strong>
+              <span>48px Side-Panel</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbars">
+          <div class="toolbar-label">
+            <span>Chrome Toolbar</span>
+            <span>16&times;16</span>
+          </div>
+          <div class="chrome-bar light" title="Light Chrome Toolbar 16px">
+            <div class="omnibox">app.table.io</div>
+            <div class="ext-slot"><span class="ext-dot"></span></div>
+            <div class="ext-slot active">
+              <img src="logo-4-cad-reticle.svg" width="16" height="16" alt="Logo 4 16px Light" />
+            </div>
+          </div>
+          <div class="chrome-bar dark" title="Dark Chrome Toolbar 16px">
+            <div class="omnibox">app.table.io</div>
+            <div class="ext-slot"><span class="ext-dot"></span></div>
+            <div class="ext-slot active">
+              <img src="logo-4-cad-reticle.svg" width="16" height="16" alt="Logo 4 16px Dark" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOGO 5 -->
+      <section class="card">
+        <div class="card-top">
+          <div class="logo-num">LOGO 5</div>
+          <div class="logo-name">Funnel Prism</div>
+          <div class="logo-desc">Scattered dots condensing into 3 structured table bars</div>
+        </div>
+
+        <div class="stage-128">
+          <img src="logo-5-funnel-prism.svg" width="128" height="128" alt="Logo 5 Funnel Prism 128px" />
+          <span class="size-tag">128px</span>
+        </div>
+
+        <div class="stage-48-wrap">
+          <div class="stage-48-left">
+            <img src="logo-5-funnel-prism.svg" width="48" height="48" alt="Logo 5 Funnel Prism 48px" />
+            <div class="stage-48-text">
+              <strong>ScrapeCraft</strong>
+              <span>48px Side-Panel</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbars">
+          <div class="toolbar-label">
+            <span>Chrome Toolbar</span>
+            <span>16&times;16</span>
+          </div>
+          <div class="chrome-bar light" title="Light Chrome Toolbar 16px">
+            <div class="omnibox">app.table.io</div>
+            <div class="ext-slot"><span class="ext-dot"></span></div>
+            <div class="ext-slot active">
+              <img src="logo-5-funnel-prism.svg" width="16" height="16" alt="Logo 5 16px Light" />
+            </div>
+          </div>
+          <div class="chrome-bar dark" title="Dark Chrome Toolbar 16px">
+            <div class="omnibox">app.table.io</div>
+            <div class="ext-slot"><span class="ext-dot"></span></div>
+            <div class="ext-slot active">
+              <img src="logo-5-funnel-prism.svg" width="16" height="16" alt="Logo 5 16px Dark" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div><strong>ScrapeCraft by ShipFlow</strong> &mdash; All icons authored on crisp <code>viewBox="0 0 128 128"</code> vector grids with zero micro-text.</div>
+      <div><code>logos/showcase.html</code> &middot; 1280&times;720 Studio Sheet</div>
+    </footer>
+  </div>
+</body>
+</html>
